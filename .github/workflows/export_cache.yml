@@ -1,4 +1,4 @@
-name: Export Cache to ZIP Artifact
+name: Export Cache to 7z Artifact
 
 on:
   workflow_dispatch:
@@ -39,16 +39,21 @@ jobs:
           echo "📊 Taille téléchargée :"
           du -sh cache/ || echo "Dossier vide"
 
-      - name: Create single ZIP file
+      - name: Create maximum compressed archive (7z Ultra)
         run: |
-          echo "📦 Création de GOANGEL.zip..."
-          zip -r -9 GOANGEL.zip cache/
-          ls -lh GOANGEL.zip
+          echo "📦 Création de GOANGEL.7z (Compression Maximale)..."
+          # -mx=9 : Niveau Ultra
+          # -m0=lzma2 : Meilleur algorithme de compression
+          # -md=64m -mfb=64 -ms=on : Paramètres avancés pour un ratio maximal
+          7z a -t7z -mx=9 -m0=lzma2 -md=64m -mfb=64 -ms=on GOANGEL.7z ./cache/*
+          echo "📊 Taille finale de l'archive :"
+          ls -lh GOANGEL.7z
 
-      - name: Upload ZIP as Artifact
+      - name: Upload 7z as Artifact
         uses: actions/upload-artifact@v4
         with:
           name: GOANGEL
-          path: GOANGEL.zip
+          path: GOANGEL.7z
           retention-days: 14
           if-no-files-found: error
+          compression-level: 0 # Crucial : empêche GitHub de recompresser inutilement l'archive
