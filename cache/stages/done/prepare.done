@@ -1,0 +1,14 @@
+{
+  "stage": "prepare",
+  "files": {
+    "/home/runner/work/GOANGEL/GOANGEL/cache/stages/features.pkl": "1fee0821f303ff61d71d179633a3733e7bbded7ff00722534757993d07ccaaeb",
+    "/home/runner/work/GOANGEL/GOANGEL/cache/stages/metadata.pkl": "041019aa1fb81a21ee200b5f6110d8a32845e81ee996276310ea5f2cd2ae91c2",
+    "/home/runner/work/GOANGEL/GOANGEL/cache/historical.pkl": "2408f0c3e42b2fe0cd6963ed73cf951f8ecc944e2787caf73dbd8e5c9d8756f2"
+  },
+  "ts": "2026-12-02T04:47:01.379766",
+  "schema": "goangel-bzzoiro-2026.10-v2",
+  "feature_schema": 216,
+  "leagues_sig": "2f7f9751b5aa",
+  "odds_source": "footballdata-v1",
+  "selection_id": "cec9105c69ff"
+}

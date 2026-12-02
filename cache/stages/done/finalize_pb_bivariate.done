@@ -1,0 +1,12 @@
+{
+  "stage": "finalize_pb_bivariate",
+  "files": {
+    "/home/runner/work/GOANGEL/GOANGEL/cache/stages/finalize/BivariatePoissonGoalModel.pkl": "761dd24ef98789ca31f1cb32eec72dc4b305145cbe351962a24eaf0829364a6a"
+  },
+  "ts": "2026-12-02T13:26:06.852483",
+  "schema": "goangel-bzzoiro-2026.10-v2",
+  "feature_schema": 216,
+  "leagues_sig": "2f7f9751b5aa",
+  "odds_source": "footballdata-v1",
+  "selection_id": "cec9105c69ff"
+}

@@ -1,0 +1,12 @@
+{
+  "stage": "train_catboost",
+  "files": {
+    "/home/runner/work/GOANGEL/GOANGEL/cache/stages/models/ml_CatBoost.pkl": "bb811b13024f6a483e3e1d88b09f3db14e697dfc944b60b037a455650f6be633"
+  },
+  "ts": "2026-12-02T05:07:35.752697",
+  "schema": "goangel-bzzoiro-2026.10-v2",
+  "feature_schema": 216,
+  "leagues_sig": "2f7f9751b5aa",
+  "odds_source": "footballdata-v1",
+  "selection_id": "cec9105c69ff"
+}

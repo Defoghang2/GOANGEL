@@ -1,0 +1,12 @@
+{
+  "stage": "finalize_pb_weibull",
+  "files": {
+    "/home/runner/work/GOANGEL/GOANGEL/cache/stages/finalize/WeibullCopulaGoalsModel.pkl": "38263d916c4700f24c020a2dfbdb51d9297fbfda1c5f5e1f1c091c759da8e7c4"
+  },
+  "ts": "2026-12-02T13:41:51.777800",
+  "schema": "goangel-bzzoiro-2026.10-v2",
+  "feature_schema": 216,
+  "leagues_sig": "2f7f9751b5aa",
+  "odds_source": "footballdata-v1",
+  "selection_id": "cec9105c69ff"
+}

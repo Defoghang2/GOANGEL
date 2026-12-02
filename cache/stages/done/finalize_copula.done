@@ -1,0 +1,12 @@
+{
+  "stage": "finalize_copula",
+  "files": {
+    "/home/runner/work/GOANGEL/GOANGEL/cache/stages/finalize/CopulaModel.pkl": "cd297aaee15da6b4f6a5a36b72c69a50d2b11317c851960d01b788535313bb71"
+  },
+  "ts": "2026-12-02T14:16:59.934882",
+  "schema": "goangel-bzzoiro-2026.10-v2",
+  "feature_schema": 216,
+  "leagues_sig": "2f7f9751b5aa",
+  "odds_source": "footballdata-v1",
+  "selection_id": "cec9105c69ff"
+}
