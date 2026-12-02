@@ -1,4 +1,4 @@
-name: Export Cache with Diagnostics
+name: Export Cache to ZIP Artifact
 
 on:
   workflow_dispatch:
@@ -26,50 +26,29 @@ jobs:
           fi
           echo "${RCLONE_CONFIG}" | base64 -d > /tmp/rclone.conf
           chmod 600 /tmp/rclone.conf
+          echo "✅ Configuration rclone prête"
 
-      - name: Download cache
+      - name: Download full cache from Google Drive
         run: |
-          echo "📥 Téléchargement du cache..."
+          echo "📥 Téléchargement du cache depuis Google Drive..."
           mkdir -p cache
           rclone --config /tmp/rclone.conf copy gdrive:GOANGEL/cache ./cache \
             --transfers 8 --checkers 16 \
             --exclude "*.tmp" --exclude "*.log" \
             --progress --stats-one-line || true
+          echo "📊 Taille téléchargée :"
+          du -sh cache/ || echo "Dossier vide"
 
-      - name: Diagnostic - Top 10 des plus gros fichiers
+      - name: Create single ZIP file
         run: |
-          echo "🔍 ANALYSE DU CACHE (Fichiers les plus lourds) :"
-          echo "------------------------------------------------"
-          find cache -type f -exec du -h {} + | sort -rh | head -n 10
-          echo "------------------------------------------------"
-          echo "📊 Taille totale brute :"
-          du -sh cache/
+          echo "📦 Création de GOANGEL.zip..."
+          zip -r -9 GOANGEL.zip cache/
+          ls -lh GOANGEL.zip
 
-      - name: Test de compression maximum (7z vs XZ)
-        run: |
-          echo "📦 Test 1 : Création de GOANGEL.7z (LZMA2 Ultra)..."
-          # On utilise xz (souvent plus efficace sur les binaires) via 7z
-          7z a -t7z -mx=9 -m0=lzma2 -md=128m -mfb=273 -ms=on GOANGEL.7z ./cache/*
-          ls -lh GOANGEL.7z
-          
-          echo "📦 Test 2 : Création de GOANGEL.tar.xz (XZ Extreme)..."
-          tar -cf - cache/ | xz -9e -T0 > GOANGEL.tar.xz
-          ls -lh GOANGEL.tar.xz
-
-      - name: Create Split Volumes (Optionnel : morceaux de 40 Mo)
-        run: |
-          # Si l'objectif est d'avoir des fichiers de moins de 40Mo
-          echo "✂️ Création des volumes de 40 Mo..."
-          7z a -v40m -t7z -mx=9 -m0=lzma2 GOANGEL_SPLIT.7z ./cache/*
-          ls -lh GOANGEL_SPLIT.7z.*
-
-      - name: Upload Artifacts
+      - name: Upload ZIP as Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: GOANGEL_EXPORTS
-          path: |
-            GOANGEL.7z
-            GOANGEL.tar.xz
-            GOANGEL_SPLIT.7z.*
+          name: GOANGEL
+          path: GOANGEL.zip
           retention-days: 14
-          compression-level: 0
+          if-no-files-found: error
