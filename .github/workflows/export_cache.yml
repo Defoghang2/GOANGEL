@@ -1,4 +1,4 @@
-name: Export Cache to 7z Artifact
+name: Export Cache with Diagnostics
 
 on:
   workflow_dispatch:
@@ -26,34 +26,50 @@ jobs:
           fi
           echo "${RCLONE_CONFIG}" | base64 -d > /tmp/rclone.conf
           chmod 600 /tmp/rclone.conf
-          echo "✅ Configuration rclone prête"
 
-      - name: Download full cache from Google Drive
+      - name: Download cache
         run: |
-          echo "📥 Téléchargement du cache depuis Google Drive..."
+          echo "📥 Téléchargement du cache..."
           mkdir -p cache
           rclone --config /tmp/rclone.conf copy gdrive:GOANGEL/cache ./cache \
             --transfers 8 --checkers 16 \
             --exclude "*.tmp" --exclude "*.log" \
             --progress --stats-one-line || true
-          echo "📊 Taille téléchargée :"
-          du -sh cache/ || echo "Dossier vide"
 
-      - name: Create maximum compressed archive (7z Ultra)
+      - name: Diagnostic - Top 10 des plus gros fichiers
         run: |
-          echo "📦 Création de GOANGEL.7z (Compression Maximale)..."
-          # -mx=9 : Niveau Ultra
-          # -m0=lzma2 : Meilleur algorithme de compression
-          # -md=64m -mfb=64 -ms=on : Paramètres avancés pour un ratio maximal
-          7z a -t7z -mx=9 -m0=lzma2 -md=64m -mfb=64 -ms=on GOANGEL.7z ./cache/*
-          echo "📊 Taille finale de l'archive :"
-          ls -lh GOANGEL.7z
+          echo "🔍 ANALYSE DU CACHE (Fichiers les plus lourds) :"
+          echo "------------------------------------------------"
+          find cache -type f -exec du -h {} + | sort -rh | head -n 10
+          echo "------------------------------------------------"
+          echo "📊 Taille totale brute :"
+          du -sh cache/
 
-      - name: Upload 7z as Artifact
+      - name: Test de compression maximum (7z vs XZ)
+        run: |
+          echo "📦 Test 1 : Création de GOANGEL.7z (LZMA2 Ultra)..."
+          # On utilise xz (souvent plus efficace sur les binaires) via 7z
+          7z a -t7z -mx=9 -m0=lzma2 -md=128m -mfb=273 -ms=on GOANGEL.7z ./cache/*
+          ls -lh GOANGEL.7z
+          
+          echo "📦 Test 2 : Création de GOANGEL.tar.xz (XZ Extreme)..."
+          tar -cf - cache/ | xz -9e -T0 > GOANGEL.tar.xz
+          ls -lh GOANGEL.tar.xz
+
+      - name: Create Split Volumes (Optionnel : morceaux de 40 Mo)
+        run: |
+          # Si l'objectif est d'avoir des fichiers de moins de 40Mo
+          echo "✂️ Création des volumes de 40 Mo..."
+          7z a -v40m -t7z -mx=9 -m0=lzma2 GOANGEL_SPLIT.7z ./cache/*
+          ls -lh GOANGEL_SPLIT.7z.*
+
+      - name: Upload Artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: GOANGEL
-          path: GOANGEL.7z
+          name: GOANGEL_EXPORTS
+          path: |
+            GOANGEL.7z
+            GOANGEL.tar.xz
+            GOANGEL_SPLIT.7z.*
           retention-days: 14
-          if-no-files-found: error
-          compression-level: 0 # Crucial : empêche GitHub de recompresser inutilement l'archive
+          compression-level: 0
