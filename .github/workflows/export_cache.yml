@@ -41,14 +41,14 @@ jobs:
 
       - name: Create single ZIP file
         run: |
-          echo "📦 Création de GOANGEL_CACHE.zip..."
-          zip -r -9 GOANGEL_CACHE.zip cache/
-          ls -lh GOANGEL_CACHE.zip
+          echo "📦 Création de GOANGEL.zip..."
+          zip -r -9 GOANGEL.zip cache/
+          ls -lh GOANGEL.zip
 
       - name: Upload ZIP as Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: GOANGEL_CACHE_ZIP
-          path: GOANGEL_CACHE.zip
+          name: GOANGEL
+          path: GOANGEL.zip
           retention-days: 14
           if-no-files-found: error
