@@ -1,0 +1,54 @@
+name: Export Cache to ZIP Artifact
+
+on:
+  workflow_dispatch:
+
+jobs:
+  export-cache:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install rclone
+        run: |
+          curl -sS https://rclone.org/install.sh | sudo bash >/dev/null 2>&1
+          rclone version | head -1
+
+      - name: Setup rclone config
+        env:
+          RCLONE_CONFIG: ${{ secrets.RCLONE_CONFIG }}
+        run: |
+          if [ -z "${RCLONE_CONFIG}" ]; then
+            echo "❌ RCLONE_CONFIG secret manquant"
+            exit 1
+          fi
+          echo "${RCLONE_CONFIG}" | base64 -d > /tmp/rclone.conf
+          chmod 600 /tmp/rclone.conf
+          echo "✅ Configuration rclone prête"
+
+      - name: Download full cache from Google Drive
+        run: |
+          echo "📥 Téléchargement du cache depuis Google Drive..."
+          mkdir -p cache
+          rclone --config /tmp/rclone.conf copy gdrive:GOANGEL/cache ./cache \
+            --transfers 8 --checkers 16 \
+            --exclude "*.tmp" --exclude "*.log" \
+            --progress --stats-one-line || true
+          echo "📊 Taille téléchargée :"
+          du -sh cache/ || echo "Dossier vide"
+
+      - name: Create single ZIP file
+        run: |
+          echo "📦 Création de GOANGEL_CACHE.zip..."
+          zip -r -9 GOANGEL_CACHE.zip cache/
+          ls -lh GOANGEL_CACHE.zip
+
+      - name: Upload ZIP as Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: GOANGEL_CACHE_ZIP
+          path: GOANGEL_CACHE.zip
+          retention-days: 14
+          if-no-files-found: error
