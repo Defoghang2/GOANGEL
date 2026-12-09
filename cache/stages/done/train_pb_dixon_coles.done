@@ -1,0 +1,12 @@
+{
+  "stage": "train_pb_dixon_coles",
+  "files": {
+    "/home/runner/work/GOANGEL/GOANGEL/cache/stages/models/pb_DixonColesGoalModel.pkl": "1356865c7e102fb63767b4c65548874978f6c0fd0ac0692133bd32387601db79"
+  },
+  "ts": "2026-12-09T13:09:04.776836",
+  "schema": "goangel-bzzoiro-2026.10-v2",
+  "feature_schema": 216,
+  "leagues_sig": "2f7f9751b5aa",
+  "odds_source": "footballdata-v1",
+  "selection_id": "cec9105c69ff"
+}

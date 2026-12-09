@@ -1,0 +1,12 @@
+{
+  "stage": "train_skellam",
+  "files": {
+    "/home/runner/work/GOANGEL/GOANGEL/cache/stages/models/pb_SkellamModel.pkl": "6fcfa3f484ad901d751444cda977c253b1ec77c728449568e791f6ae4e373435"
+  },
+  "ts": "2026-12-09T17:51:20.547500",
+  "schema": "goangel-bzzoiro-2026.10-v2",
+  "feature_schema": 216,
+  "leagues_sig": "2f7f9751b5aa",
+  "odds_source": "footballdata-v1",
+  "selection_id": "cec9105c69ff"
+}

@@ -1,0 +1,12 @@
+{
+  "stage": "train_pb_zeroinflated",
+  "files": {
+    "/home/runner/work/GOANGEL/GOANGEL/cache/stages/models/pb_ZeroInflatedPoissonGoalsModel.pkl": "67ff603725ac56e4e4f814850dd5a39733399d555626c734333a13df43dcc41c"
+  },
+  "ts": "2026-12-09T14:18:35.406189",
+  "schema": "goangel-bzzoiro-2026.10-v2",
+  "feature_schema": 216,
+  "leagues_sig": "2f7f9751b5aa",
+  "odds_source": "footballdata-v1",
+  "selection_id": "cec9105c69ff"
+}

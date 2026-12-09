@@ -1,0 +1,12 @@
+{
+  "stage": "train_rf",
+  "files": {
+    "/home/runner/work/GOANGEL/GOANGEL/cache/stages/models/ml_RF.pkl": "83b1d3c4a9225d032a3e57cc362bfde3fa7bbea6e2aca681be64963f3bebdd97"
+  },
+  "ts": "2026-12-09T11:28:07.319307",
+  "schema": "goangel-bzzoiro-2026.10-v2",
+  "feature_schema": 216,
+  "leagues_sig": "2f7f9751b5aa",
+  "odds_source": "footballdata-v1",
+  "selection_id": "cec9105c69ff"
+}

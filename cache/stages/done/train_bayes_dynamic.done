@@ -1,0 +1,12 @@
+{
+  "stage": "train_bayes_dynamic",
+  "files": {
+    "/home/runner/work/GOANGEL/GOANGEL/cache/stages/models/pb_BayesianDynamicStrengthModel.pkl": "99e1fe30795b75e6039eb1d480be2f563eaa62fb496e5392e41d68b368d73e1c"
+  },
+  "ts": "2026-12-09T17:55:19.848212",
+  "schema": "goangel-bzzoiro-2026.10-v2",
+  "feature_schema": 216,
+  "leagues_sig": "2f7f9751b5aa",
+  "odds_source": "footballdata-v1",
+  "selection_id": "cec9105c69ff"
+}

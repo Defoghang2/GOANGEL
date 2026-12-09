@@ -1,0 +1,12 @@
+{
+  "stage": "train_monte_carlo",
+  "files": {
+    "/home/runner/work/GOANGEL/GOANGEL/cache/stages/models/pb_MonteCarloSimulator.pkl": "48121da07c23980cfaa6c1e670519c3ad5303af6a91f2103ceac407ca4b35666"
+  },
+  "ts": "2026-12-09T18:07:03.059652",
+  "schema": "goangel-bzzoiro-2026.10-v2",
+  "feature_schema": 216,
+  "leagues_sig": "2f7f9751b5aa",
+  "odds_source": "footballdata-v1",
+  "selection_id": "cec9105c69ff"
+}

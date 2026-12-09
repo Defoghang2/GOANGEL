@@ -1,0 +1,12 @@
+{
+  "stage": "train_kalman",
+  "files": {
+    "/home/runner/work/GOANGEL/GOANGEL/cache/stages/models/pb_KalmanBayesianModel.pkl": "f3775c5767bb5f52d8c2ddb5f5a62bff405120e7b825149ea764e1cc3de73b55"
+  },
+  "ts": "2026-12-09T17:59:13.902378",
+  "schema": "goangel-bzzoiro-2026.10-v2",
+  "feature_schema": 216,
+  "leagues_sig": "2f7f9751b5aa",
+  "odds_source": "footballdata-v1",
+  "selection_id": "cec9105c69ff"
+}
