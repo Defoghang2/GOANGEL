@@ -1,0 +1,15 @@
+{
+  "stage": "train_pb_negbinomial",
+  "files": {
+    "/home/runner/work/GOANGEL/GOANGEL/cache/stages/models/pb_NegativeBinomialGoalModel.pkl": "d603430f2b0865bfb53e231681d35dc870de200bfaf333599670c34c68d8260c"
+  },
+  "ts": "2026-12-17T05:27:51.315884",
+  "schema": "goangel-bzzoiro-2026.10-v2",
+  "feature_schema": 216,
+  "leagues_sig": "5d8f3079668f",
+  "odds_source": "footballdata-v2",
+  "market_layer": "market-layer-v1",
+  "blend_version": "all-retained-v1",
+  "intensity_version": "team-intensity-v1",
+  "selection_id": "cec9105c69ff"
+}

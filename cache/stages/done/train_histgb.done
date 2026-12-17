@@ -1,0 +1,15 @@
+{
+  "stage": "train_histgb",
+  "files": {
+    "/home/runner/work/GOANGEL/GOANGEL/cache/stages/models/ml_HistGB.pkl": "a14997aaf108c5d181b178004874c145b649f34ff805e53e7f2b0e9dcd2481f1"
+  },
+  "ts": "2026-12-16T12:59:00.229949",
+  "schema": "goangel-bzzoiro-2026.10-v2",
+  "feature_schema": 216,
+  "leagues_sig": "5d8f3079668f",
+  "odds_source": "footballdata-v2",
+  "market_layer": "market-layer-v1",
+  "blend_version": "all-retained-v1",
+  "intensity_version": "team-intensity-v1",
+  "selection_id": "cec9105c69ff"
+}
