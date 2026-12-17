@@ -1,0 +1,33 @@
+name: Test Rclone Upload
+
+on:
+  workflow_dispatch:
+
+jobs:
+  test-upload:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install rclone
+        run: curl -fsSL https://rclone.org/install.sh | sudo bash
+
+      - name: Configure rclone
+        env:
+          RCLONE_CONFIG_B64: ${{ secrets.RCLONE_CONFIG }}
+        run: |
+          mkdir -p ~/.config/rclone
+          echo "$RCLONE_CONFIG_B64" | base64 -d > ~/.config/rclone/rclone.conf
+          echo "── Remotes disponibles ──"
+          rclone listremotes
+          echo "── Espace du compte ──"
+          rclone about gdrive:
+
+      - name: Create and upload test file
+        run: |
+          TS=$(date -u +%Y%m%d_%H%M%S)
+          echo "Test GOANGEL rclone OK - $TS" > /tmp/test_rclone_$TS.txt
+          rclone copy /tmp/test_rclone_$TS.txt gdrive:goangel_test/ --verbose
+          echo "── Contenu du dossier goangel_test ──"
+          rclone ls gdrive:goangel_test/
