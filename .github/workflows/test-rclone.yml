@@ -1,37 +1,28 @@
 name: Test rclone gdrive
-
 on:
   workflow_dispatch:
-
 jobs:
   test:
     runs-on: ubuntu-latest
     timeout-minutes: 10
-
     steps:
       - name: Install rclone
         run: |
           curl -fsSL https://rclone.org/install.sh | sudo bash
           rclone version
-
       - name: Configure rclone (gdrive)
         env:
           RCLONE_CONFIG_B64: ${{ secrets.RCLONE_CONFIG }}
         run: |
           if [ -z "$RCLONE_CONFIG_B64" ]; then
-            echo "::error::RCLONE_CONFIG manquant"
-            exit 1
+            echo "::error::RCLONE_CONFIG manquant"; exit 1
           fi
           mkdir -p ~/.config/rclone
           echo "$RCLONE_CONFIG_B64" | base64 -d > ~/.config/rclone/rclone.conf
-          echo "── remotes ──"
           rclone listremotes
-          echo "── test gdrive ──"
-          rclone lsd gdrive: --max-depth 0 || { echo "::error::Accès gdrive: impossible"; exit 1; }
-          echo "── quota ──"
+          rclone lsd gdrive: --max-depth 0 || { echo "::error::Accès gdrive impossible"; exit 1; }
           rclone about gdrive:
-
-      - name: Envoyer un message texte sur Google Drive
+      - name: Envoyer un message texte
         run: |
           mkdir -p /tmp/test
           printf '%s\n' \
@@ -42,9 +33,7 @@ jobs:
             "Runner : ${{ github.run_id }}" \
             > /tmp/test/message.txt
           rclone copy /tmp/test gdrive:goangel_test --progress
-          echo "── listing distant ──"
           rclone ls gdrive:goangel_test
-
-      - name: Nettoyage config
+      - name: Nettoyage
         if: always()
         run: rm -f ~/.config/rclone/rclone.conf
