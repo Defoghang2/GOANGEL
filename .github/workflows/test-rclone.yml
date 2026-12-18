@@ -34,13 +34,13 @@ jobs:
       - name: Envoyer un message texte sur Google Drive
         run: |
           mkdir -p /tmp/test
-          cat > /tmp/test/message.txt <<EOT
-GOANGEL — Test rclone OK
-Date   : $(date -u +%Y-%m-%dT%H:%M:%SZ)
-Compte : Defoghangm@gmail.com
-Repo   : Defoghang2/GOANGEL
-Runner : ${{ github.run_id }}
-EOT
+          printf '%s\n' \
+            "GOANGEL — Test rclone OK" \
+            "Date   : $(date -u +%Y-%m-%dT%H:%M:%SZ)" \
+            "Compte : Defoghangm@gmail.com" \
+            "Repo   : Defoghang2/GOANGEL" \
+            "Runner : ${{ github.run_id }}" \
+            > /tmp/test/message.txt
           rclone copy /tmp/test gdrive:goangel_test --progress
           echo "── listing distant ──"
           rclone ls gdrive:goangel_test
